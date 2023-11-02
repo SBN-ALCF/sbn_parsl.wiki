@@ -9,7 +9,7 @@ SBN-related code is built on the [LArSoft](https://github.com/larsoft) framework
 Once LArSoft is installed, it becomes possible to load experiment-specific software via `ups` in the same was as on Fermilab virtual machines, e.g.,
 ```
 source ${LARSOFT_ROOT}/setup
-setup sbndcode v09_75_03_02 -q e20:prof`.
+setup sbndcode v09_75_03_02 -q e20:prof
 ```
 
 Disk resources required to run the code are divided into two filesystems available on Polaris: `eagle` and `grand`. The `grand` filesystem contains compiled code and input files, while `eagle` is used for outputs and transfers.
