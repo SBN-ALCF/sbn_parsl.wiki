@@ -26,7 +26,7 @@ Disk resources required to run the code are divided into two filesystems availab
 
 ### Interactive Jobs
 
-You can test software within an interactive job. To begin an interactive job, create a script called `interactive_job.sh` with the following contents:
+You can test software within an interactive job. To begin an interactive job, create a script called `interactive_job.sh` with the following contents and run it:
 ```bash
 #!/bin/sh
 # Start an interactive job
