@@ -50,6 +50,7 @@ Once a slot on the `debug` queue becomes available, you will be automatically co
 
 - The program `pbsq` is installed at `/lus/grand/projects/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
 - Once your job is running you can `ssh` into the worker node.  Get the node with `qstat -u $(whoami)` or via `pbsq`, it should start with "x." Once connected, you can check the memory usage and other metrics with e.g. `cat /proc/meminfo`.
+- Individual job history can be checked with `qstat -xf <jobid>`
 - You can log in to Polaris once via an ssh tunnel, and allow future `ssh` connections to connect without requiring authentication. Place the function in your computer's local `.bashrc` or `.zshrc` file:
     ```bash
     connect_polaris () {
