@@ -1,4 +1,4 @@
-# Running SBN code on Polaris with `parsl`
+
 
 This wiki documents the steps required to run code for the Short Baseline Neutrino (SBN) program on the Polaris supercomputer at Argonne National Laboratory.
 
