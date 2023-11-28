@@ -69,6 +69,16 @@ Once a slot on the `debug` queue becomes available, you will be automatically co
     ```
 - If `parsl` ends immediately with exit status 0 or crashes, it is usually a job queue issue. The first scenario usually means `parsl` has put jobs into the queue, and exited, while the second could be there are outstanding held jobs that should be manually removed with `jobsub_rm`
 
+## Things to watch out for
+
+Part of running CORSIKA requires [performing a copy of database files](https://github.com/LArSoft/larsim/blob/6c2fee13cf230ff36094025d8b3de32aad3b301a/larsim/EventGenerator/CORSIKA/CORSIKAGen_module.cc#L402). The default method for copying is to use the IDFH tool provided by Fermilab, but this has issues on Polaris. Adding the line
+
+```
+physics.producers.corsika.ShowerCopyType: "DIRECT"
+```
+
+suppresses the IDFH copy and uses the system default instead.
+
 ## Further Reading
 
 [[https://docs.alcf.anl.gov/polaris/getting-started/]]
