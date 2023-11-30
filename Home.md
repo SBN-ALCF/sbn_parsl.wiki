@@ -71,13 +71,15 @@ Once a slot on the `debug` queue becomes available, you will be automatically co
 
 ## Things to watch out for
 
-Part of running CORSIKA requires [performing a copy of database files](https://github.com/LArSoft/larsim/blob/6c2fee13cf230ff36094025d8b3de32aad3b301a/larsim/EventGenerator/CORSIKA/CORSIKAGen_module.cc#L402). The default method for copying is to use the IDFH tool provided by Fermilab, but this has issues on Polaris. Adding the line
+- Part of running CORSIKA requires [performing a copy of database files](https://github.com/LArSoft/larsim/blob/6c2fee13cf230ff36094025d8b3de32aad3b301a/larsim/EventGenerator/CORSIKA/CORSIKAGen_module.cc#L402). The default method for copying is to use the IDFH tool provided by Fermilab, but this has issues on Polaris. Adding the line
 
-```
-physics.producers.corsika.ShowerCopyType: "DIRECT"
-```
+    ```
+    physics.producers.corsika.ShowerCopyType: "DIRECT"
+    ```
 
-suppresses the IDFH copy and uses the system default instead.
+    to the fcl file responsible for running CORSIKA suppresses the IDFH copy and uses the system default instead.
+
+- The `sbndata` package is not listed in the sbnd distribution manifest provided by SciSoft, but it is needed to produce CAF files with flux weights
 
 ## Further Reading
 
