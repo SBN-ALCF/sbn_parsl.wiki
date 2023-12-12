@@ -30,6 +30,16 @@ Disk resources required to run the code are divided into two filesystems availab
 
 ## Developing and Testing on Polaris
 
+### Getting UPS Products
+
+The `pullProducts` script handles downloading and extracting tarballs of pre-compiled Fermilab software. These software distributions can then be loaded via UPS. As an example, we can download the SBND software distribution and its dependencies into our project's `larsoft` directory via:
+
+```
+./pullProducts /lus/eagle/projects/neutrinoGPU/software/larsoft/ slf7 sbnd-v09_78_00 e20 prof
+```
+
+The argument `sbnd-v09_78_00` is a software bundle provided by SciSoft at Fermilab. A list of available bundles can be found at [[https://scisoft.fnal.gov/scisoft/bundles/]].
+
 ### Interactive Jobs
 
 You can test software within an interactive job. To begin an interactive job, create a script called `interactive_job.sh` with the following contents and run it:
