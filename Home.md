@@ -35,7 +35,7 @@ Disk resources required to run the code are divided into two filesystems availab
 The `pullProducts` script handles downloading and extracting tarballs of pre-compiled Fermilab software. These software distributions can then be loaded via UPS. As an example, we can download the SBND software distribution and its dependencies into our project's `larsoft` directory via:
 
 ```
-./pullProducts /lus/eagle/projects/neutrinoGPU/software/larsoft/ slf7 sbnd-v09_78_00 e20 prof
+./pullProducts /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 sbnd-v09_78_00 e20 prof
 ```
 
 The argument `sbnd-v09_78_00` is a software bundle provided by SciSoft at Fermilab. A list of available bundles can be found at [[https://scisoft.fnal.gov/scisoft/bundles/]].
@@ -78,6 +78,26 @@ Once a slot on the `debug` queue becomes available, you will be automatically co
     }
     ```
 - If `parsl` ends immediately with exit status 0 or crashes, it is usually a job queue issue. The first scenario usually means `parsl` has put jobs into the queue, and exited, while the second could be there are outstanding held jobs that should be manually removed with `jobsub_rm`
+- To get additional UPS products that are not listed in a manifest, you can instead use a local manifest with `pullProducts`. Start by downloading a manifest for a software distribution by passing the `-M` flag:
+    ```
+    ./pullProducts -M /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
+    ```
+
+    This will create a file called `icarus-09.78.04-Linux64bit+3.10-2.17-e20-prof_MANIFEST.txt`. You can modify the file to include additional products. Here, we add a specific version of `larbatch` requested by `icaruscode` to the manifest which is not listed in the manifest provided from SciSoft:
+
+    ```
+    icarus_signal_processing v09_78_04       icarus_signal_processing-09.78.04-slf7-x86_64-e20-prof.tar.bz2
+    icarusalg            v09_78_04       icarusalg-09.78.04-slf7-x86_64-e20-prof.tar.bz2
+    icaruscode           v09_78_04       icaruscode-09.78.04-slf7-x86_64-e20-prof.tar.bz2
+    icarusutil           v09_75_00       icarusutil-09.75.00-slf7-x86_64-e20-prof.tar.bz2
+    larbatch             v01_58_00       larbatch-01.58.00-noarch.tar.bz2                             -f NULL
+    ```
+
+    You can now re-run the `pullProducts` command with the `-l` flag to have the script use the local manifest instead. Note that the file name is automatically deduced based on the final three arguments, so do not modify the file name.
+   
+    ```
+    ./pullProducts -l /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
+    ```
 
 ## Things to watch out for
 
