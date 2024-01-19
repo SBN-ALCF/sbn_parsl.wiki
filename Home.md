@@ -56,6 +56,31 @@ qsub -I -l select=1 -l walltime=0:45:00 -q debug \
 
 Once a slot on the `debug` queue becomes available, you will be automatically connected to a prompt within the interactive job.
 
+The following script executes a single `.fcl` file by setting up LArSoft in a `singularity` container:
+
+```bash
+#!/bin/bash
+# Start singularity and run a fcl. intended to be run from inside an interactive job
+
+LARSOFT_DIR="/lus/grand/projects/neutrinoGPU/software/larsoft"
+SOFTWARE="sbndcode"
+VERSION="v09_78_00"
+# SOFTWARE="icaruscode"
+# VERSION="v09_78_04"
+QUAL="e20:prof"
+
+ALLOCATION="neutrinoGPU"
+FILESYSTEM="home:grand:eagle"
+CONTAINER="/lus/grand/projects/neutrinoGPU/software/slf7.sif"
+
+module load singularity
+singularity run -B /lus/eagle/ -B /lus/grand/ ${CONTAINER} << EOF
+source ${LARSOFT_DIR}/setup
+setup ${SOFTWARE} ${VERSION} -q ${QUAL}
+lar -c ${@}
+EOF
+```
+
 ### Tips and Tricks
 
 - The program `pbsq` is installed at `/lus/grand/projects/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
