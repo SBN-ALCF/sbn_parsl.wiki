@@ -4,7 +4,7 @@ This wiki documents the steps required to run code for the Short Baseline Neutri
 
 ## Overview
 
-SBN-related code is built on the [LArSoft](https://github.com/larsoft) framework. The system libraries required to build and run LArSoft and related packages are provided using a Scientific Linux 7 container. Pre-compiled versions of LArSoft and experiment-specific software is downloaded from manifests available at [[https://scisoft.fnal.gov/]. 
+SBN-related code is built on the [LArSoft](https://github.com/larsoft) framework. The system libraries required to build and run LArSoft and related packages are provided using a Scientific Linux 7 container. Pre-compiled versions of LArSoft and experiment-specific software is downloaded from manifests available at [[https://scisoft.fnal.gov/]]. 
 
 Once LArSoft is installed, it becomes possible to load experiment-specific software via `ups` in the same was as on Fermilab virtual machines, e.g.,
 ```
