@@ -137,6 +137,8 @@ EOF
 
 - The `sbndata` package is not listed in the sbnd distribution manifest provided by SciSoft, but it is needed to produce CAF files with flux weights
 
+- Worker nodes can't access your home directory, so make sure your job outputs are being sent to `eagle` or `grand` filesystems.
+
 ## Further Reading
 
 [[https://docs.alcf.anl.gov/polaris/getting-started/]]
