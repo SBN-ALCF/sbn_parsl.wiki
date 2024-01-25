@@ -81,6 +81,10 @@ lar -c ${@}
 EOF
 ```
 
+### Running Jobs
+
+The main resource for job-related information can be found here: [[https://docs.alcf.anl.gov/polaris/running-jobs/]]. Ideally, you will be able to test your code using the `debug` queue which allows you to submit to one node at a time. Once your code works on the debug queue, other queues, `debug-scaling` and `prod` may be used for larger-scale productions.
+
 ### Tips and Tricks
 
 - The program `pbsq` is installed at `/lus/grand/projects/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
