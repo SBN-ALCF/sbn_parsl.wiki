@@ -85,6 +85,8 @@ EOF
 
 The main resource for job-related information can be found here: [[https://docs.alcf.anl.gov/polaris/running-jobs/]]. Ideally, you will be able to test your code using the `debug` queue which allows you to submit to one node at a time. Once your code works on the debug queue, other queues, `debug-scaling` and `prod` may be used for larger-scale productions.
 
+Jobs with mis-configured resource requests, e.g., a `debug` queue job with `walltime` larger than 1 hour or more than 2 requested nodes, will not run. Consult the link above for the list of appropriate resource requests. Note that the `prod` queue is a routing queue. Your job will be automatically assigned to a specific `small`, `medium`, or `large` queue depending on the resources requested.
+
 ### Tips and Tricks
 
 - The program `pbsq` is installed at `/lus/grand/projects/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
