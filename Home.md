@@ -83,6 +83,13 @@ EOF
 
 ### Running Jobs
 
+With a properly configured `conda` environment, you can submit your jobs from the login nodes by running the `parsl` workflows as regular Python programs, e.g.,
+```
+~: python workflow.py
+```
+
+The specific options of your job submission can be defined within your workflow program. The `sbnd_parsl` code provides some functions for configuring `Parsl` to run on Polaris.
+
 The main resource for job-related information can be found here: [[https://docs.alcf.anl.gov/polaris/running-jobs/]]. Ideally, you will be able to test your code using the `debug` queue which allows you to submit to one node at a time. Once your code works on the debug queue, other queues, `debug-scaling` and `prod` may be used for larger-scale productions.
 
 Jobs with mis-configured resource requests, e.g., a `debug` queue job with `walltime` larger than 1 hour or more than 2 requested nodes, will not run. Consult the link above for the list of appropriate resource requests. Note that the `prod` queue is a routing queue. Your job will be automatically assigned to a specific `small`, `medium`, or `large` queue depending on the resources requested.
