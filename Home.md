@@ -152,6 +152,8 @@ Jobs with mis-configured resource requests, e.g., a `debug` queue job with `wall
 
 - Worker nodes can't access your home directory, so make sure your job outputs are being sent to `eagle` or `grand` filesystems.
 
+- Both the login nodes and the worker nodes must use the same version of `parsl`. The `parsl` version on the worker nodes is chosen based on the `worker_init` line in the setup of the `provider` class (`sbnd_parsl/utils.py`). Specific versions of `parsl` can be installed in your Python environment on the login nodes via, e.g., `pip install --force-reinstall -v "parsl==2023.10.04".
+
 ## Further Reading
 
 [[https://docs.alcf.anl.gov/polaris/getting-started/]]
