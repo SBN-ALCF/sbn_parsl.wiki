@@ -35,7 +35,7 @@ Disk resources required to run the code are divided into two filesystems availab
 The `pullProducts` script handles downloading and extracting tarballs of pre-compiled Fermilab software. These software distributions can then be loaded via UPS. As an example, we can download the SBND software distribution and its dependencies into our project's `larsoft` directory via:
 
 ```
-./pullProducts /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 sbnd-v09_78_00 e20 prof
+./pullProducts /grand/neutrinoGPU/software/larsoft/ slf7 sbnd-v09_78_00 e20 prof
 ```
 
 The argument `sbnd-v09_78_00` is a software bundle provided by SciSoft at Fermilab. A list of available bundles can be found at [[https://scisoft.fnal.gov/scisoft/bundles/]].
@@ -62,7 +62,7 @@ The following script executes a single `.fcl` file by setting up LArSoft in a `s
 #!/bin/bash
 # Start singularity and run a fcl. intended to be run from inside an interactive job
 
-LARSOFT_DIR="/lus/grand/projects/neutrinoGPU/software/larsoft"
+LARSOFT_DIR="/grand/neutrinoGPU/software/larsoft"
 SOFTWARE="sbndcode"
 VERSION="v09_78_00"
 # SOFTWARE="icaruscode"
@@ -71,7 +71,7 @@ QUAL="e20:prof"
 
 ALLOCATION="neutrinoGPU"
 FILESYSTEM="home:grand:eagle"
-CONTAINER="/lus/grand/projects/neutrinoGPU/software/slf7.sif"
+CONTAINER="/grand/neutrinoGPU/software/slf7.sif"
 
 module load singularity
 singularity run -B /lus/eagle/ -B /lus/grand/ ${CONTAINER} << EOF
@@ -96,7 +96,7 @@ Jobs with mis-configured resource requests, e.g., a `debug` queue job with `wall
 
 ### Tips and Tricks
 
-- The program `pbsq` is installed at `/lus/grand/projects/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
+- The program `pbsq` is installed at `/grand/neutrinoGPU/software/pbsq`. It produces more readable output about job status and can be invoked with `pbsq -f neutrinoGPU`.
 - Once your job is running you can `ssh` into the worker node.  Get the node with `qstat -u $(whoami)` or via `pbsq`, it should start with "x." Once connected, you can check the memory usage and other metrics with e.g. `cat /proc/meminfo`.
 - Individual job history can be checked with `qstat -xf <jobid>`
 - You can log in to Polaris once via an ssh tunnel, and allow future `ssh` connections to connect without requiring authentication. Place the function in your computer's local `.bashrc` or `.zshrc` file:
@@ -118,7 +118,7 @@ Jobs with mis-configured resource requests, e.g., a `debug` queue job with `wall
 - If `parsl` ends immediately with exit status 0 or crashes, it is usually a job queue issue. The first scenario usually means `parsl` has put jobs into the queue, and exited, while the second could be there are outstanding held jobs that should be manually removed with `jobsub_rm`
 - To get additional UPS products that are not listed in a manifest, you can instead use a local manifest with `pullProducts`. Start by downloading a manifest for a software distribution by passing the `-M` flag:
     ```
-    ./pullProducts -M /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
+    ./pullProducts -M /grand/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
     ```
 
     This will create a file called `icarus-09.78.04-Linux64bit+3.10-2.17-e20-prof_MANIFEST.txt`. You can modify the file to include additional products. Below, we add specific versions of `larbatch` and `icarus_data` requested by `icaruscode` to the manifest which are not listed in the manifest provided from SciSoft:
@@ -135,7 +135,7 @@ Jobs with mis-configured resource requests, e.g., a `debug` queue job with `wall
     You can now re-run the `pullProducts` command with the `-l` flag to have the script use the local manifest instead. Note that the file name is automatically deduced based on the final three arguments, so do not modify the file name of the downloaded manifest.
    
     ```
-    ./pullProducts -l /lus/grand/projects/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
+    ./pullProducts -l /grand/neutrinoGPU/software/larsoft/ slf7 icarus-v09_78_04 e20 prof
     ```
 
 ## Things to watch out for
