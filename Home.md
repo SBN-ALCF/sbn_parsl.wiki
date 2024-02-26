@@ -154,6 +154,21 @@ Jobs with mis-configured resource requests, e.g., a `debug` queue job with `wall
 
 - Both the login nodes and the worker nodes must use the same version of `parsl`. The `parsl` version on the worker nodes is chosen based on the `worker_init` line in the setup of the `provider` class (`sbnd_parsl/utils.py`). Specific versions of `parsl` can be installed in your Python environment on the login nodes via, e.g., `pip install --force-reinstall -v "parsl==2023.10.04"`.
 
+- By default, the `tar` command used within `pullProducts` will apply your user's `umask` to the uncompressed files. This means directories created by this script will typically have the permissions `drwxr-xr-x`, i.e., they will not be modifiable by other members of your project. To change this, you must call the `umask` command so that it doesn't include the group write bit (`002`). Below shows the snippet from `pullProducts` where this can be added (line 117):
+
+    ```
+    113     if [ ! -e ${working_dir}/${mytar} ]; then
+    114       echo "ERROR: could not find ${working_dir}/${mytar}" 1>&2
+    115       exit 1
+    116     fi
+    117     umask 002; tar -C "${product_topdir}" -x -f  "${mytar}" || \
+    118       { status=$?
+    119       cat 1>&2 <<EOF
+    120 ERROR: untar of ${working_dir/${mytar} failed
+    121 EOF
+    ```
+    If you don't do this, you can still use `chmod -R g+w ...` on the installation directory, but it will take a very long time! 
+
 ## Further Reading
 
 [[https://docs.alcf.anl.gov/polaris/getting-started/]]
