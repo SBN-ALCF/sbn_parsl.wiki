@@ -19,8 +19,8 @@ Disk resources required to run the code are divided into two filesystems availab
 1. [Request a user account](https://accounts.alcf.anl.gov/#/accountRequest) on Polaris with access to `neutrinoGPU` project.
 2. Once logged in, create a local Conda environment and install `parsl`:
     ```
-    module load conda/2023-10-04
-    conda activate
+    module use /soft/modulefiles 
+    module load conda; conda activate
     conda create -n sbn python=3.10
     conda activate sbn
     pip install parsl
@@ -73,7 +73,8 @@ ALLOCATION="neutrinoGPU"
 FILESYSTEM="home:grand:eagle"
 CONTAINER="/grand/neutrinoGPU/software/slf7.sif"
 
-module load singularity
+module use /soft/spack/gcc/0.6.1/install/modulefiles/Core
+module load apptainer
 singularity run -B /lus/eagle/ -B /lus/grand/ ${CONTAINER} << EOF
 source ${LARSOFT_DIR}/setup
 setup ${SOFTWARE} ${VERSION} -q ${QUAL}
