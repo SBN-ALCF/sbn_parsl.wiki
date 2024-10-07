@@ -250,7 +250,7 @@ This process gives you an additional folder labeled as a database. One can use t
 hpcviewer OUTPUT_FOLDER_OF_HPCPROF
 ````
 
-## Libtorch and HPCToolkit
+## Spack Builds
 In order to utilize the spack builds of sbndcode present on Polaris, one has to follow a few short steps.
 
 ````md
