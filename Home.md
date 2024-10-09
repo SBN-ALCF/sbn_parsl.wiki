@@ -178,6 +178,7 @@ This is a summary of the steps required to run a .cpp file with dependence on li
 Additionally to use the hpcviewer GUI, one must pass the -X argument when they ssh.
 
 ````md
+module use /soft/modulefiles
 module load conda
 conda activate
 module swap gcc/12.2.0 gcc/11.2.0
@@ -240,6 +241,7 @@ Can now run executable
 
 To apply hpctoolkit to the code
 ````md
+module use /soft/modulefiles
 module load hpctoolkit
 hpcrun -t ./example-app
 hpcstruct OUTPUT_FOLDER_OF_HPCRUN
