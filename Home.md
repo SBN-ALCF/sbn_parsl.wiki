@@ -22,6 +22,7 @@ Disk resources required to run the code are divided into two filesystems availab
     module use /soft/modulefiles 
     module load conda; conda activate
     conda create -n sbn python=3.10
+    conda install -y -c conda-forge ndcctools
     conda activate sbn
     pip install parsl
     ```
