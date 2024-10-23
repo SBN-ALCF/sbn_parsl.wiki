@@ -22,8 +22,8 @@ Disk resources required to run the code are divided into two filesystems availab
     module use /soft/modulefiles 
     module load conda; conda activate
     conda create -n sbn python=3.10
-    conda install -y -c conda-forge ndcctools
     conda activate sbn
+    conda install -y -c conda-forge ndcctools
     pip install parsl
     ```
 3. Clone the [sbnd_parsl](https://github.com/coreyjadams/sbnd_parsl) repository to your home directory. Modify the `entry_point.py` program to adjust the list of `.fcl` files, change submission configuration options, etc.
