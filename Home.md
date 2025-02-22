@@ -24,7 +24,7 @@ Disk resources required to run the code are divided into two filesystems availab
     conda create -n sbn python=3.10
     conda activate sbn
     conda install -y -c conda-forge ndcctools
-    pip install parsl
+    pip install parsl==2025.5.6
     ```
 3. Clone the [sbnd_parsl](https://github.com/coreyjadams/sbnd_parsl) repository to your home directory. Modify the `entry_point.py` program to adjust the list of `.fcl` files, change submission configuration options, etc.
 4. Submit jobs by running the `entry_point.py` program, e.g. `python sbnd_parsl/entry_point.py -o /lus/eagle/projects/neutrinoGPU/my-production`
