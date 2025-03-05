@@ -4,7 +4,11 @@ This wiki documents the steps required to run code for the Short Baseline Neutri
 
 ## Overview
 
-SBN-related code is built on the [LArSoft](https://github.com/larsoft) framework. The system libraries required to build and run LArSoft and related packages are provided using a Scientific Linux 7 container. Pre-compiled versions of LArSoft and experiment-specific software is downloaded from manifests available at [[https://scisoft.fnal.gov/]]. 
+SBN-related code is built on the [LArSoft](https://github.com/larsoft) framework. There are two methods for getting LArSoft and related codes running on Polaris: Containers and Spack.
+
+### Container setup
+
+The official system libraries required to build and run LArSoft and related packages can be installed using a Scientific Linux 7 container. Pre-compiled versions of LArSoft and experiment-specific software is downloaded from manifests available at [[https://scisoft.fnal.gov/]]. 
 
 Once LArSoft is installed, it becomes possible to load experiment-specific software via `ups` in the same was as on Fermilab virtual machines, e.g.,
 ```
@@ -12,7 +16,9 @@ source ${LARSOFT_ROOT}/setup
 setup sbndcode v09_75_03_02 -q e20:prof
 ```
 
-Disk resources required to run the code are divided into two filesystems available on Polaris: `eagle` and `grand`. The `grand` filesystem contains compiled code and input files, while `eagle` is used for outputs and transfers.
+### Spack setup (unofficial)
+
+Coming soon.
 
 ## Getting Started
 
@@ -31,7 +37,11 @@ Disk resources required to run the code are divided into two filesystems availab
 
 ## Developing and Testing on Polaris
 
-### Getting UPS Products
+### Filesystems
+
+Disk resources required to run the code are divided into two filesystems available on Polaris: `eagle` and `grand`. The `grand` filesystem contains compiled code and input files, while `eagle` is used for outputs and transfers.
+
+### Getting additional UPS Products (when using an SL7 container)
 
 The `pullProducts` script handles downloading and extracting tarballs of pre-compiled Fermilab software. These software distributions can then be loaded via UPS. As an example, we can download the SBND software distribution and its dependencies into our project's `larsoft` directory via:
 
