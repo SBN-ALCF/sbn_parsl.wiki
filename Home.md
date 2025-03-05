@@ -16,9 +16,24 @@ source ${LARSOFT_ROOT}/setup
 setup sbndcode v09_75_03_02 -q e20:prof
 ```
 
-### Spack setup (unofficial)
+### Spack setup
 
-Coming soon.
+In order to utilize the spack builds of sbndcode present on Polaris, one has to follow a few short steps.
+
+````md
+cd /grand/neutrinoGPU/software/fermi-spack-Jul7/
+. spack/share/spack/setup-env.sh
+spack env activate sbndcode-09_90_00_env
+spack load sbndcode
+````
+
+After this, one can use `lar` commands. In order to utilize GPU resources (for example via dnnroi inference), one must be on node with GPU resources (ie not a login node). For example, after entering a debug node, one can utilize the standard workflow fcl files which have been modified to include dnnroi with GPU resources using those in `/grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls`.
+
+As an example, using an already produced geant4 output in `/grand/neutrinoGPU/software/fermi-spack-Jul7/Outputs` one can use
+
+````md
+lar -c /grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls/standard_detsim.fcl -s Outputs/test_g4.root -o Outputs/example_detsim.root
+````
 
 ## Getting Started
 
@@ -261,24 +276,6 @@ hpcprof OUTPUT_FOLDER_OF_HPCRUN
 This process gives you an additional folder labeled as a database. One can use the hpcviewer GUI to see analyze the software. This should be done from a login node instead of a compute node.
 ````md
 hpcviewer OUTPUT_FOLDER_OF_HPCPROF
-````
-
-## Spack Builds
-In order to utilize the spack builds of sbndcode present on Polaris, one has to follow a few short steps.
-
-````md
-cd /grand/neutrinoGPU/software/fermi-spack-Jul7/
-. spack/share/spack/setup-env.sh
-spack env activate sbndcode-09_90_00_env
-spack load sbndcode
-````
-
-After this, one can use `lar` commands. In order to utilize GPU resources (for example via dnnroi inference), one must be on node with GPU resources (ie not a login node). For example, after entering a debug node, one can utilize the standard workflow fcl files which have been modified to include dnnroi with GPU resources using those in `/grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls`.
-
-As an example, using an already produced geant4 output in `/grand/neutrinoGPU/software/fermi-spack-Jul7/Outputs` one can use
-
-````md
-lar -c /grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls/standard_detsim.fcl -s Outputs/test_g4.root -o Outputs/example_detsim.root
 ````
 
 ## Further Reading
