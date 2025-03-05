@@ -110,12 +110,12 @@ EOF
 
 ### Running Jobs
 
-With a properly configured `conda` environment, you can submit your jobs from the login nodes by running the `parsl` workflows as regular Python programs, e.g.,
+With a properly configured `conda` environment, you can submit your jobs from the login nodes by running the `parsl` workflows from the `sbnd_parsl` repository as regular Python programs, e.g.,
 ```
-~: python workflow.py
+~: python workflow.py settings.json
 ```
 
-The specific options of your job submission can be defined within your workflow program. The `sbnd_parsl` code provides some functions for configuring `Parsl` to run on Polaris.
+The specific options of your job submission can be defined within your workflow program and through the `settings.json` file. The `sbnd_parsl` library provides example workflows and utility functions for composing `Parsl` workflows to run on Polaris.
 
 The main resource for job-related information can be found here: [[https://docs.alcf.anl.gov/polaris/running-jobs/]]. Ideally, you will be able to test your code using the `debug` queue which allows you to submit to one node at a time. Once your code works on the debug queue, other queues, `debug-scaling` and `prod` may be used for larger-scale productions.
 
