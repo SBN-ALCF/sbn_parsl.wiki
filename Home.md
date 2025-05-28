@@ -21,15 +21,14 @@ setup sbndcode v09_75_03_02 -q e20:prof
 In order to utilize the spack builds of sbndcode present on Polaris, one has to follow a few short steps.
 
 ````md
-cd /grand/neutrinoGPU/software/fermi-spack-Jul7/
+cd /grand/neutrinoGPU/software/spack_builds/
 . spack/share/spack/setup-env.sh
-spack env activate sbndcode-09_90_00_env
-spack load sbndcode
+spack env activate sbndcode-10_06_04_01_env
 ````
 
-After this, one can use `lar` commands. In order to utilize GPU resources (for example via dnnroi inference), one must be on node with GPU resources (ie not a login node). For example, after entering a debug node, one can utilize the standard workflow fcl files which have been modified to include dnnroi with GPU resources using those in `/grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls`.
+After this, one can use `lar` commands. In order to utilize GPU resources (for example via dnnroi inference), one must be on node with GPU resources (ie not a login node). For example, after entering a debug node, one can utilize the standard workflow fcl files which have been modified to include dnnroi with GPU resources using those in `/grand/neutrinoGPU/software/spack_builds/gpu_workflow_fcls`.
 
-As an example, using an already produced geant4 output in `/grand/neutrinoGPU/software/fermi-spack-Jul7/Outputs` one can use
+As an example, using an already produced geant4 output in `/grand/neutrinoGPU/software/spack_builds/Outputs` one can use
 
 ````md
 lar -c /grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls/standard_detsim.fcl -s Outputs/test_g4.root -o Outputs/example_detsim.root
@@ -44,11 +43,10 @@ lar -c /grand/neutrinoGPU/software/fermi-spack-Jul7/gpu_workflow_fcls/standard_d
     module load conda; conda activate
     conda create -n sbn python=3.10
     conda activate sbn
-    conda install -y -c conda-forge ndcctools
     conda install parsl
     ```
-3. Clone the [sbnd_parsl](https://github.com/coreyjadams/sbnd_parsl) repository to your home directory. Modify the `entry_point.py` program to adjust the list of `.fcl` files, change submission configuration options, etc.
-4. Submit jobs by running the `entry_point.py` program, e.g. `python sbnd_parsl/entry_point.py -o /lus/eagle/projects/neutrinoGPU/my-production`
+3. Clone the [sbnd_parsl](https://github.com/coreyjadams/sbnd_parsl) repository to your home directory.
+4. Submit jobs by running a workflow from the workflows directory, e.g. `python reco2_from_gen_spack.py settings/sbnd/settings_reco2_from_gen_spack_09_90_00.json`
 
 ## Developing and Testing on Polaris
 
