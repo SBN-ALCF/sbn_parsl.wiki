@@ -18,7 +18,7 @@ Finally, the script should define a `runfunc`. This is the block of code that is
 
 ### `setup_single_workflow` function
 
-Below is an example `setup_single_workflow` function:
+Below is an example `setup_single_workflow` function that creates a CAF file from a user-specified number of "Reco2" files:
 
 ```python
 def setup_single_workflow(self, iteration: int, input_files=None, last_file=None):
