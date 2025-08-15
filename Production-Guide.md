@@ -78,14 +78,14 @@ def runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nski
     run_dir.mkdir(parents=True, exist_ok=True)
 
     # decode stage takes a string filename
-    if self.stage_type != GEN:
+    if self.stage_type != DefaultStageTypes.GEN:
         first_file_name = None
         if not isinstance(inputs[0][0], parsl.app.futures.DataFuture):
             first_file_name = inputs[0][0].name
         else:
             first_file_name = inputs[0][0].filename
 
-    if self.stage_type != CAF:
+    if self.stage_type != DefaultStageTypes.CAF:
         # from string or posixpath input
         output_filename = ''.join([
             str(self.stage_type.name), '-',
@@ -102,7 +102,7 @@ def runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nski
 
     output_file = output_dir / output_filename
     output_file_arg_str = ''
-    if self.stage_type != CAF:
+    if self.stage_type != DefaultStageTypes.CAF:
         output_file_arg_str = f'--output {str(output_file)}'
 
 
@@ -130,7 +130,7 @@ def runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nski
         return [[output_file], cmd]
 
     mg_cmd = ''
-    if self.stage_type == GEN:
+    if self.stage_type == DefaultStageTypes.GEN:
         executor.unique_run_number += 1
         run_number = 1 + (executor.unique_run_number // 100)
         subrun_number = executor.unique_run_number % 100
@@ -166,6 +166,8 @@ def runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nski
 While lengthy, at its core, it is primarily setting up file paths for running a command (in this case, `lar`). Surrounding blocks of code are used to modify the .fcl before the run, or modify the command that gets run. The return value at the end of the function `[future.outputs, '']`, simply passes the output file and an empty command to the next stage. If the `Stage` is to be combined with the next stage, instead, its command is passed to the next `Stage` and prepended to that `Stage`'s command. This `runfunc` will work for most Monte Carlo productions.
 
 Work is submitted to the machines once `future = fcl_future(...)` is called. Note that the `outputs` argument of this call wraps the `output_file` (just the name of the file to be created) within a Parsl `File` object. This turns the call into a "future". Parsl handles scheduling the execution order of futures, such that they are not run until their dependencies are complete.
+
+Note that the `runfunc` is defined in the global scope of the program, despite having `self` as its first argument. The `runfunc` is bound to the `Stage` objects are runtime and so `self` references whichever `Stage` is calling `runfunc`. This allows for implementing different logic based on the `Stage`'s type -- in the above example, we prepend some lines that modify paths in the `.fcl` file if the stage has a `GEN` type, and modify the command used if the `Stage` has a `CAF` type.
 
 ### Settings Files
 
