@@ -21,7 +21,14 @@ Finally, the script should define a `runfunc`. This is the block of code that is
 Below is an example `setup_single_workflow` function that creates a CAF file from a user-specified number of "Reco2" files:
 
 ```python
-def setup_single_workflow(self, iteration: int, input_files=None, last_file=None):
+class CAFFromGenExecutor(WorkflowExecutor):
+    def __init__(self):
+        super().__init__(settings)
+        self.stage_order = [DefaultStageTypes.GEN, DefaultStageTypes.G4, DefaultStageTypes.DETSIM, \
+            DefaultStageTypes.RECO1, DefaultStageTypes.RECO2, DefaultStageTypes.CAF]
+        ...
+    
+    def setup_single_workflow(self, iteration: int, input_files=None, last_file=None):
         workflow = Workflow(self.stage_order, default_fcls=self.fcls)
         runfunc_ = functools.partial(runfunc, executor=self)
         s = Stage(DefaultStageTypes.CAF)
@@ -48,7 +55,7 @@ There are some key points for writing this function:
 - The `workflow` object: Workflow stages are added to this, and it is returned at the end of the function. It gets a list of `.fcl` files from the `WorkflowExecutor` object that runs the workflow.
 - `Stage` objects: These are added to the workflow, and correspond to different `.fcl` files (see [Settings Files](#settings-files)). Each `Stage` object should be defined in reverse order, i.e., the final stage first, then the preceding stage, etc. The final stage is added to the `Workflow` object with a special function `add_final_stage`. There can be multiple final stages, as long as they do not depend on one another.
 
-The `Stage` objects may be created automatically during the workflow. In the above example, we specify a `CAF` stage and a few `RECO2` stages only. During the workflow, if the `RECO2` stage is found to be missing a parent, a `RECO1` stage will be automatically created. This continues until the end of the `stage_order` list is reached, or a stage that does not require any inputs, e.g., a generator stage, is created.
+The `Stage` objects may be created automatically during the workflow. In the above example, we specify a `CAF` stage and a few `RECO2` stages only. During the workflow, if the `RECO2` stage is found to be missing a parent, a `RECO1` stage will be automatically created (`RECO1` is chosen based on `self.stage_order`). This continues until the end of the `stage_order` list is reached, or a stage that does not require any inputs, e.g., a generator stage, is created.
 
 Each intermediate `Stage` object is linked to its parents using the `add_parents` method. This method can accept a single `Stage` object or a list of `Stage` objects.
 
