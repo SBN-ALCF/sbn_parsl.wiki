@@ -14,7 +14,7 @@ The main function is the usual entry point into the workflow script and loads th
 
 The `WorkflowExecutor` subclass contains all the information necessary for setting up and running a workflow. This includes lists of `.fcl` files, the order of the workflow stages, and the input source (if any). The complete program execution will consist of multiple runs of a single workflow, e.g., _N_ copies of a sequence of stages. This subclass must implement a `setup_single_workflow` function that returns a `Workflow` object, see [`setup_single_workflow` function](#setup-single-workflow-function).
 
-Finally, the script should define a `runfunc`. This is the block of code that is executed when each workflow stage runs. This function can implement logic based on the type of stage. During the workflow, the return value of this function is automatically passed as input to any dependent stages, so that outputs from one stage become the inputs to the next. See [`runfunc` function](#runfunc-function) for details.
+Finally, and optionally, the script should define a `runfunc`. This is the block of code that is executed when each workflow stage runs. This function can implement logic based on the type of stage. During the workflow, the return value of this function is automatically passed as input to any dependent stages, so that outputs from one stage become the inputs to the next. See [`runfunc` function](#runfunc-function) for details. A `runfunc` for Monte Carlo productions (`mc_runfunc`) is included in `sbnd_parsl` and does not need to be written by the user.
 
 ### `setup_single_workflow` function
 
@@ -30,7 +30,7 @@ class CAFFromGenExecutor(WorkflowExecutor):
     
     def setup_single_workflow(self, iteration: int, input_files=None, last_file=None):
         workflow = Workflow(self.stage_order, default_fcls=self.fcls)
-        runfunc_ = functools.partial(runfunc, executor=self)
+        runfunc_ = functools.partial(mc_runfunc, executor=self)
         s = Stage(DefaultStageTypes.CAF)
         s.run_dir = get_caf_dir(self.output_dir, iteration)
         workflow.add_final_stage(s)
@@ -69,10 +69,10 @@ The `runfunc` can be nearly arbitrary, though there are often a list of features
 - Run pre- or post- scripts. A common example is for file metadata generation
 - Track task status
 
-A fully featured `runfunc` looks like this:
+The fully featured `mc_runfunc` looks like this:
 
 ```python
-def runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nskip=0):
+def mc_runfunc(self, fcl, inputs, run_dir, executor, last_file=None, nevts=-1, nskip=0):
     """Method bound to each Stage object and run during workflow execution."""
 
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -169,13 +169,23 @@ Work is submitted to the machines once `future = fcl_future(...)` is called. Not
 
 Note that the `runfunc` is defined in the global scope of the program, despite having `self` as its first argument. The `runfunc` is bound to the `Stage` objects are runtime and so `self` references whichever `Stage` is calling `runfunc`. This allows for implementing different logic based on the `Stage`'s type -- in the above example, we prepend some lines that modify paths in the `.fcl` file if the stage has a `GEN` type, and modify the command used if the `Stage` has a `CAF` type.
 
+Users only need to write their own `runfunc` when the logic of what to do at a given stage changes, i.e., changing which stages are run in the workflow, or the order of stages run in the workflow, does not typically require changing the `runfunc`.
+
 ### Settings Files
+
+Workflows are configured by `.json` files found within the `settings/` subdirectory of `sbnd_parsl`. The user should specify a unique output directory for each production run, and should use the `nsubruns` setting to control the number of times the `setup_single_workflow` function is run. Users should consult the [ALCF "Running Jobs" instructions](https://docs.alcf.anl.gov/polaris/running-jobs/) for information on how to configure the `queue` settings. Additional settings are passed into the `WorkflowExecutor` and can be specific to the particular workflow program.
 
 ## Submit
 
+TODO
+
 ### Monitoring
 
+TODO
+
 ### Re-running Failures
+
+TODO
 
 ## Data Transfer to Fermilab
 
