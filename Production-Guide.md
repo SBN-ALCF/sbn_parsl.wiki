@@ -179,6 +179,16 @@ Note that the `runfunc` is defined in the global scope of the program, despite h
 
 ## Data Transfer to Fermilab
 
+At the time of writing, data transfer from Argonne to Fermilab involves two steps: A transfer to a GLOBUS endpoint machine at Fermilab, followed by a transfer from the endpoint to dCache locations.
+
+Before beginning, be sure you have an active account at ALCF and a Fermilab services account. You must also be added to the .k5login file of the `sbnd` user on the `if-globusdtn-01 machine` at Fermilab.
+
 ### Using Globus
 
-### Globus Data Transfer Node, Declaring Files to SAM
+Log in to the [Globus web app](https://app.globus.org/) to move files from Argonne to the Fermilab endpoint machine. In the Globus web app file manager, change the view to show two side-by-side panes. In one pane, search for the "CephFS {experiment} Collection FNAL" endpoint and navigate to `/srv/globus/{experiment}`. Create sub-directories here as needed. In the other pane, open the "alcf#dtn_eagle" endpoint and navigate to the files you wish to transfer. Select all the files or folders. When the panes show the source and destination files, press "Start" from the alcf#dtn_eagle window to begin transferring.
+
+Note that the Globus endpoint machine has limited disk space (~tens of TB) at `/srv/globus`. It may be necessary to transfer large data sets over Globus in batches, making sure to transfer each batch to dCache before clearing files from the Globus endpoint machine.
+
+### Globus endpoint machine, Declaring Files to SAM
+
+Log in as the `sbnd` user to the Globus endpoint machine `if-globusdtn-01.fnal.gov`. Transferring files to dCache from the Globus endpoint machine at Fermilab is managed via a Python program [sam_declare.py](https://github.com/SBN-ALCF/sam_globus_keepup/blob/main/tools/sam_declare/sam_declare.py) which is part of the `sam_globus_keepup` repository, and is installed in the `sbnd` user's home directory. The program checks for files in a directory with associated `.json` metadata files and queues them for transfer to dCache. Modify the `update_metadata` function of the program with any desired overrides to the metadata fields. If the `-d` flag is specified, transferred files and their associated `.json` metadata files are deleted upon successful transfer, or if the file is already present on dCache. This option is recommended to make sure the Globus endpoint machine's disk does not fill up.
