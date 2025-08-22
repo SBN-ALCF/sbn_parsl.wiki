@@ -195,7 +195,7 @@ Before beginning, be sure you have an active account at ALCF and a Fermilab serv
 
 ### Using Globus
 
-Log in to the [Globus web app](https://app.globus.org/) to move files from Argonne to the Fermilab endpoint machine. In the Globus web app file manager, change the view to show two side-by-side panes. In one pane, search for the "CephFS {experiment} Collection FNAL" endpoint and navigate to `/srv/globus/{experiment}`. Create sub-directories here as needed. In the other pane, open the "alcf#dtn_eagle" endpoint and navigate to the files you wish to transfer. Select all the files or folders. When the panes show the source and destination files, press "Start" from the alcf#dtn_eagle window to begin transferring.
+Log in to the [Globus web app](https://app.globus.org/) to move files from Argonne to the Fermilab endpoint machine. In the Globus web app file manager, change the view to show two side-by-side panes. In one pane, search for the "CephFS {experiment} Collection FNAL" endpoint and navigate to `/srv/globus/{experiment}`. Create sub-directories here as needed. In the other pane, open the "alcf#dtn_eagle" endpoint and navigate to the files you wish to transfer. Select all the files or folders to be transferred. When the panes show the selected source files and destination location, press "Start" from the alcf#dtn_eagle pane to begin transferring.
 
 Note that the Globus endpoint machine has limited disk space (~tens of TB) at `/srv/globus`. It may be necessary to transfer large data sets over Globus in batches, making sure to transfer each batch to dCache before clearing files from the Globus endpoint machine.
 
