@@ -51,7 +51,7 @@ class CAFFromGenExecutor(WorkflowExecutor):
 
 There are some key points for writing this function:
 
-- The function signature: The `iteration` argument is the subrun number. This is useful for placing outputs into distinct directories. The `input_files` argument is specifically for workflows that process a list of files from the filesystem or a text file, and can be left `None` for Monte Carlo workflows. Finally, the `last_file` argument is a special hook to control the workflow execution order. Generally, it should not be used unless outputs are required in a certain order.
+- The function signature: The `iteration` argument is the subrun number. This is useful for placing outputs into distinct directories. The `input_files` argument is specifically for workflows that process a list of files from the filesystem or a text file, and can be left `None` for Monte Carlo workflows. Finally, the `last_file` argument is a special hook to control the workflow execution order. Generally, it should not be used unless the subruns are required to be run in a certain order.
 - The `workflow` object: Workflow stages are added to this, and it is returned at the end of the function. It gets a list of `.fcl` files from the `WorkflowExecutor` object that runs the workflow.
 - `Stage` objects: These are added to the workflow, and correspond to different `.fcl` files (see [Settings Files](#settings-files)). Each `Stage` object should be defined in reverse order, i.e., the final stage first, then the preceding stage, etc. The final stage is added to the `Workflow` object with a special function `add_final_stage`. There can be multiple final stages, as long as they do not depend on one another.
 
